@@ -1,5 +1,6 @@
 ﻿using System.ClientModel;
 
+using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
 using OpenAI;
@@ -13,9 +14,15 @@ var openAiChatClient = new ChatClient("deepseek/deepseek-v4.1-flash-1017", new A
 
 var chatClient = openAiChatClient.AsIChatClient();
 
-var agent = chatClient.AsAIAgent(
-    instructions: "Você é um assitente de turismo conhecedor de cidades pelo mundo. Responda de maneira objetiva e em português. Não invente resposta quando não souber.",
-    name: "AgenteTurismo"
+var agent = chatClient.AsAIAgent(new ChatClientAgentOptions
+    {
+        Name = "AgenteTurismo",
+        ChatOptions = new ChatOptions
+        {
+            Instructions = "Você é um assitente de turismo conhecedor de cidades pelo mundo. Responda de maneira objetiva e em português. Não invente resposta quando não souber.",
+            Temperature = 0.2f,
+        }
+    }
 );
 
 Console.WriteLine("Para sair, digite /exit ou /sair");
